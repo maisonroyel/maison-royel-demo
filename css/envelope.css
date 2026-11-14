@@ -1,0 +1,165 @@
+.sobre {
+    width: 40rem;
+    height: 25rem;
+
+    position: relative; /* punto de referencia para elementos posicionados absolutamente */
+
+    background-color: #d8d0c5;
+
+    /* borde con vuelta */
+    border-radius: 0.4rem;
+
+    /* dos sombra del sobre */
+    box-shadow: 
+        0 2rem 4rem rgba(0, 0, 0, 0.25),
+        0 0.8rem 1.5rem rgba(0, 0, 0, 0.15);
+
+    z-index: 3;
+
+    overflow: visible;
+}
+
+.sobre__tapa {
+    width: 100%;
+    height: 50%;
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    background-color: #c8bfb3;
+
+    /* borde con vuelta */
+    border-radius: 0.4rem;
+
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+
+    z-index: 4;
+
+    /* sombra que sigue le forma triangular de la tapa */
+    filter: drop-shadow(0 0.4rem 0.4rem rgba(0, 0, 0, 0.08));
+}
+
+.sobre__izquierda {
+    width: 50%;
+    height: 100%;
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    background-color: #d0c7bb;
+
+    /* borde con vuelta */
+    border-radius: 0.4rem;
+
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+
+    z-index: 3;
+
+    /* sombra que sigue le forma triangular de la tapa */
+    filter: drop-shadow(0.3rem 0 0.3rem rgba(0, 0, 0, 0.06));
+}
+
+.sobre__derecha {
+    width: 50%;
+    height: 100%;
+
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    background-color: #c4bbb0;
+
+    /* borde con vuelta */
+    border-radius: 0.4rem;
+
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+
+    z-index: 3;
+
+    /* sombra que sigue le forma triangular de la tapa */
+    filter: drop-shadow(-0.3rem 0 0.3rem rgba(0, 0, 0, 0.06));
+}
+
+.sobre__sello {
+    width: 5rem; /* tamaño del sello */
+
+    position: absolute; /* fuera del flujo: el elemento ya no ocupa espacio físico en el documento. los demás eolementos ignoran su existencia y pueden llegar a superponerse con él */
+    
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 10; /* prioridad de profundidad sobre otros elementos */
+
+    filter: drop-shadow(0 0.4rem 0.3rem rgba(0, 0, 0, 0.25));
+
+    /* cursor de interacción */
+    cursor:pointer;
+}
+
+.sobre__sello img {
+    width: 100%; /* elemento ocupará exactamente el 100% del ancho disponible del contenedor */
+}
+
+/* agrgamos debajo de .sobre */
+.sobre::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 50%;
+
+    background-color: #c8bfb3;
+
+    /* borde con vuelta */
+    border-radius: 0.4rem;
+    
+    clip-path: polygon(0 0, 100% 0, 50% 100%); /* convierte retangulo en triangulo */
+
+    /* sombra que sigue le forma triangular de la tapa */
+    filter: drop-shadow(0 0.4rem 0.4rem rgba(0, 0, 0, 0.08));
+}
+
+.sobre__indicacion {
+    position: absolute;
+
+    bottom: -4rem;
+    left: 50%;
+
+    transform: translate(-50%);
+
+    width: max-content;
+
+    color: var(--blanco);
+
+    font-size: 1.3rem;
+    letter-spacing: 0.2rem; /* espacio entre letras */
+    text-transform: uppercase; /* mayusculas */
+
+    opacity: 0.85; 
+
+    z-index: 10;
+
+    animation: indicar 2s ease-in-out infinite;
+}
+
+@keyframes indicar {
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}

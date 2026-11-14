@@ -1,0 +1,22 @@
+@media (max-width: 480px) {
+    .sobre {
+        width: 20rem;
+        height: 13rem;
+    }
+    
+    .sobre__sello {
+        width: 4rem;
+    }
+
+    .sobre__indicacion {
+        bottom: -3.5rem;
+        font-size: 1.2rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .sobre {
+        width: 25rem;
+        height: 17rem;
+    }    
+}
