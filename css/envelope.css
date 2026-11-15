@@ -39,6 +39,10 @@
 
     /* sombra que sigue le forma triangular de la tapa */
     filter: drop-shadow(0 0.4rem 0.4rem rgba(0, 0, 0, 0.08));
+
+    /* para girar tapa */
+    transition: transform 0.8s ease;
+    transform-origin: top center;
 }
 
 .sobre__izquierda {
@@ -162,4 +166,29 @@
     50% {
         opacity: 1;
     }
+}
+
+/* gira la tapa */
+.sobre--abierto .sobre__tapa {
+    transform: rotateX(180deg);
+}
+
+/* desvanecer sello cuando abre la tapa */
+.sobre__sello {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.sobre--abierto .sobre__sello {
+    opacity: 0; /* lo hace transparente */
+    transform: translate(-50%, -50%) scale(0.8); /* hace que además se reduzca mientras desaparece */
+    pointer-events: none; /* hace que una vez desaparecido no pueda seguir recibiendo clics */
+}
+
+/* desvanecer "Toca para abrir" cuando abre la tapa */
+.sobre__indicacion {
+    transition: opacity 0.5s ease;
+}
+.sobre--abierto .sobre__indicacion {
+    opacity: 0;
+    animation: none;
+    pointer-events: none;
 }
