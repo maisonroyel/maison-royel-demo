@@ -14,9 +14,10 @@
         0 2rem 4rem rgba(0, 0, 0, 0.25),
         0 0.8rem 1.5rem rgba(0, 0, 0, 0.15);
 
-    z-index: 3;
+    z-index: 4;
 
     overflow: visible;
+    perspective: 1000px; /* Añadimos perspectiva 3D para que el giro de la tapa luzca mas realista y sin bugs */
 }
 
 .sobre__tapa {
@@ -28,14 +29,14 @@
     top: 0;
     left: 0;
 
-    background-color: #c8bfb3;
+    background-color: #bfb5a9;
 
     /* borde con vuelta */
     border-radius: 0.4rem;
 
     clip-path: polygon(0 0, 100% 0, 50% 100%);
 
-    z-index: 4;
+    z-index: 3;
 
     /* sombra que sigue le forma triangular de la tapa */
     filter: drop-shadow(0 0.4rem 0.4rem rgba(0, 0, 0, 0.08));
@@ -89,6 +90,24 @@
     filter: drop-shadow(-0.3rem 0 0.3rem rgba(0, 0, 0, 0.06));
 }
 
+.sobre__abajo {
+    width: 100%;
+    height: 50%;
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    background-color: #c8bfb3;
+
+    clip-path: polygon(0 100%, 100% 100%, 50% 0);
+
+    z-index: 4;
+
+    filter: drop-shadow(0 -0.4rem 0.4rem rgba(0, 0, 0, 0.08));
+}
+
 .sobre__sello {
     width: 5rem; /* tamaño del sello */
 
@@ -105,33 +124,13 @@
 
     /* cursor de interacción */
     cursor:pointer;
+
+    /* transición unificada, desvanecer sello cuando abre la tapa */
+    transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
 .sobre__sello img {
     width: 100%; /* elemento ocupará exactamente el 100% del ancho disponible del contenedor */
-}
-
-/* agrgamos debajo de .sobre */
-.sobre::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 50%;
-
-    background-color: #c8bfb3;
-
-    /* borde con vuelta */
-    border-radius: 0.4rem;
-    
-    clip-path: polygon(0 0, 100% 0, 50% 100%); /* convierte retangulo en triangulo */
-
-    /* sombra que sigue le forma triangular de la tapa */
-    filter: drop-shadow(0 0.4rem 0.4rem rgba(0, 0, 0, 0.08));
 }
 
 .sobre__indicacion {
@@ -155,6 +154,7 @@
     z-index: 10;
 
     animation: indicar 2s ease-in-out infinite;
+    transition: opacity 0.5s ease; /* transición unificada, desvanecer "Toca para abrir" cuando abre la tapa */
 }
 
 @keyframes indicar {
@@ -168,27 +168,65 @@
     }
 }
 
+/* ---ESTADOS AL ABRIR EL SOBRE--- */
+
 /* gira la tapa */
 .sobre--abierto .sobre__tapa {
     transform: rotateX(180deg);
+    z-index: 1; /* al abrirse, baja su prioridad para que no tape la carta */
 }
 
-/* desvanecer sello cuando abre la tapa */
-.sobre__sello {
-    transition: opacity 0.5s ease, transform 0.5s ease;
-}
 .sobre--abierto .sobre__sello {
     opacity: 0; /* lo hace transparente */
     transform: translate(-50%, -50%) scale(0.8); /* hace que además se reduzca mientras desaparece */
     pointer-events: none; /* hace que una vez desaparecido no pueda seguir recibiendo clics */
 }
 
-/* desvanecer "Toca para abrir" cuando abre la tapa */
-.sobre__indicacion {
-    transition: opacity 0.5s ease;
-}
 .sobre--abierto .sobre__indicacion {
     opacity: 0;
     animation: none;
     pointer-events: none;
+}
+
+/* ocultarlo inicialmente. controla la tarjeta y su movimeinto*/
+.sobre__contenido {
+    width: 90%;
+
+    position: absolute;
+
+    bottom: 1rem;
+    left: 50%;
+
+    padding: 0rem;
+
+    background-color: #f5f1ea;
+
+    text-align: center;
+
+    opacity: 0;
+    transform: translateX(-50%);
+
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    z-index: 6;
+}
+
+/* hacemos que aparezca al abrir */
+.sobre--abierto .sobre__contenido {
+    opacity: 1;
+    transform: translate(-50%, -90%);
+}
+
+/* controla el área de salida */
+.sobre__interior {
+    position: absolute;
+
+    inset: 0;
+
+    overflow:  hidden;
+
+    z-index: 3;
+}
+
+.sobre--abierto .sobre__interior {
+    overflow: visible;
 }
