@@ -21,10 +21,6 @@
     z-index: 20;
 }
 
-/* .invitacion__contenido.invitacion--visible {
-    display: block !important;
-} */
-
 .invitacion__contenido.invitacion--visible {
     opacity: 1;
     visibility: visible;
@@ -36,8 +32,9 @@
     background-color: #f8f5f0;
     color: #2d2a27;
 }
-
-/* portada */
+/*-------------------------
+ portada 
+ --------------------------*/
 .invitacion__portada {
     min-height: 100vh;
 
@@ -57,7 +54,7 @@
 .invitacion__nombres {
     margin: 0;
 
-    font-size: 3,6rem;
+    font-size: 3.6rem;
     font-weight: 400;
     letter-spacing: 0.3rem;
 }
@@ -103,3 +100,288 @@
 
     object-fit: cover;
 }
+
+/*-------------------------
+ mensaje de invitacion 
+ --------------------------*/
+ .invitacion__mensaje {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8rem 2rem;
+
+    text-align: center;
+ }
+
+ .invitacion__destinatario {
+    margin: 0 0 1rem;
+
+    font-size: 1.3rem;
+    letter-spacing: 0.3rem;
+    text-transform: uppercase;
+
+    opacity: 0.7;
+ }
+
+ .invitacion__mensaje h2 {
+    margin: 0 0 2.5rem;
+
+    font-size: 3rem;
+    font-weight: 400;
+
+    letter-spacing: 0.2rem;
+ }
+
+ .invitacion__mensaje > p:not(.invitacion__destinatario) {
+    max-width: 45rem;
+
+    margin: 0;
+    font-size: 1.7rem;
+    line-height: 1.9;
+
+    letter-spacing: 0.05rem;
+ }
+ /*-------------------------
+ cuenta regresiva 
+ --------------------------*/
+ .invitacion__cuenta {
+    min-height: 70vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8rem 2rem;
+    text-align: center;
+ }
+ .invitacion__cuenta > p {
+    margin: 0 0 3rem;
+    font-size: 1.5rem;
+    letter-spacing: 0.25rem;
+    text-transform: uppercase;
+
+    opacity: 0.7;
+ }
+ .cuenta-regresiva {
+    width: 100%;
+    max-width: 50rem;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 1rem;
+ }
+ .cuenta-regresiva__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+ }
+ .cuenta-regresiva__item span {
+    font-size: 3rem;
+    font-weight: 400;
+
+    line-height: 1;
+ }
+ .cuenta-regresiva__item small {
+    margin-top: 1rem;
+
+    font-size: 1.1rem;
+
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+
+    opacity: 0.65;
+ }
+ .invitacion__cuenta button {
+    margin-top: 4rem;
+
+    padding: 1.3rem 2.5rem;
+    border: 1px solid #2d2a27;
+    border-radius: 0.3rem;
+
+    background-color: transparent;
+
+    color: #2d2a27;
+
+    font-family: inherit;
+    font-size: 1.3rem;
+
+    letter-spacing: 0.1rem;
+    cursor: pointer;
+
+    transition: 
+        background-color 0.3s ease,
+        color 0.3s ease;
+ }
+ .invitacion__cuenta button:hover {
+    background-color: #2d2a27;
+    color: #f8f5f0;
+ }
+/*-------------------------
+ eventos
+ --------------------------*/
+ .invitacion__evento {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    padding: 6rem 2rem;
+ }
+ .invitacion__evento-imagen {
+    width: 100%;
+    max-width: 50rem;
+    margin: 0 auto 4rem;
+
+    overflow: hidden;
+ }
+ .invitacion__evento-imagen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+ }
+ .invitacion__evento-contenido {
+    width: 100%;
+    max-width: 50rem;
+    margin: 0 auto;
+    text-align: center;
+ }
+ .invitacion__evento-contenido h2 {
+    margin: 0 0 1.5rem;
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: 0.2rem;
+ }
+ .invitacion__evento-contenido h3 {
+    margin: 0 auto 2rem;
+    font-size: 1.7rem;
+    font-weight: 400;
+    line-height: 1.5;
+ }
+ .invitacion__evento-contenido p {
+    margin: 0 auto 2.5rem;
+    max-width: 45rem;
+    font-size: 1.5rem;
+    line-height: 1.8;
+ }
+ .invitacion__evento-contenido a {
+    display: inline-block;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid currentColor;
+    color: inherit;
+    font-size: 1.3rem;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+    text-decoration: none;
+ }
+/*-------------------------
+ eventos (recepcion)
+ --------------------------*/
+ .invitacion__evento + .invitacion__evento {
+    min-height: 70vh;
+    background-color: #eee9e2;
+    align-items: center;
+ }
+ .invitacion__evento + .invitacion__evento
+ .invitacion__evento-contenido {
+    max-width: 55rem;
+ }
+ .invitacion__evento + .invitacion__evento
+ .invitacion__evento-contenido h2 {
+    margin-bottom: 2rem;
+ }
+ .invitacion__evento + .invitacion__evento
+ .invitacion__evento-contenido h3 {
+    margin-bottom: 2.5rem;
+ }
+/*-------------------------
+ RSVP
+ --------------------------*/
+ .invitacion__rsvp {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8rem 2rem;
+    text-align: center;
+    background-color: #f8f5f0;
+ }
+ .invitacion__rsvp h2 {
+    max-width: 45rem;
+    margin: 0 0 1.5rem;
+    font-size: 3rem;
+    font-weight: 400;
+    line-height: 1.3;
+ }
+ .invitacion__rsvp > p {
+    max-width: 45rem;
+    margin: 0 0 5rem;
+    font-size: 1.5rem;
+    line-height: 1.8;
+ }
+ .rsvp__campo {
+    width: 100%;max-width: 50rem;
+    margin-bottom: 3rem;
+    text-align: left;
+ }
+ .rsvp__campo label {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.05rem;
+ }
+ .rsvp__campo p {
+    margin: 0 0 1rem;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    opacity: 0.7;
+ }
+ .rsvp__campo select,
+ .rsvp__campo textarea {
+    width: 100%;
+    padding: 1.4rem;
+    border: 1px solid #c8c0b7;
+    border-radius: 0.3rem;
+    background-color: #fff;
+    color: #2d2a27;
+    font-family: inherit;
+    font-size: 1.4rem;
+    outline: none;
+ }
+ .rsvp__campo select:focus,
+ .rsvp__campo textarea:focus {
+    border-color: #2d2a27;
+ }
+ .rsvp__campo textarea {
+    min-height: 12rem;
+    resize: vertical;
+ }
+ .rsvp__boton {
+    margin-top: 1rem;
+    padding: 1.5rem 3rem;
+    border: 1px solid #2d2a27;
+    border-radius: 0.3rem;
+    background-color: #2d2a27;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.4rem;
+    letter-spacing: 0.1rem;
+    cursor: pointer;
+    transition: 
+        background-color 0.3s ease,
+        color 0.3s ease;
+ }
+ .rsvp__boton:hover {
+    background-color: transparent;
+    color: #2d2a27;
+ }

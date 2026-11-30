@@ -49,7 +49,9 @@
     }
 }
 
+
 @media (min-width: 712px) {
+    /* portada */
       .invitacion__nombres {
         font-size: 5rem;
     }  
@@ -72,5 +74,105 @@
 
     .invitacion__foto {
         width: min(80vw, 55rem);
+    }
+    /* mensaje de invitacion */
+    .invitacion__mensaje {
+        padding: 10rem 4rem;
+    }
+    .invitacion__destinatario {
+        font-size: 1.5rem;
+    }
+    .invitacion__mensaje h2 {
+        font-size: 3.8rem;
+    }
+    .invitacion__mensaje > p:not(.invitacion__destinatario) {
+        max-width: 60rem;
+
+        font-size: 2rem;
+        line-height: 1.8;
+    }
+    /* cuenta regresiva */
+    .invitacion__cuenta {
+        min-height: 80vh;
+        padding: 10rem 4rem;
+    }
+    .invitacion__cuenta > p {
+        font-size: 1.7rem;
+    }
+    .cuenta-regresiva {
+        max-width: 65rem;
+        gap: 3rem;
+    }
+    .cuenta-regresiva__item span {
+        font-size: 4.5rem;
+    }
+    .cuenta-regresiva__item small {
+        font-size: 1.3rem;
+    }
+    .invitacion__cuenta button {
+        font-size: 1.5rem;
+        padding: 1.5rem 3rem;
+    }
+    /* eventos */
+    .invitacion__evento {
+        min-height: 100vh;
+        padding: 8rem 4rem;
+    }
+    .invitacion__evento-imagen {
+        max-width: 65rem;
+        margin-bottom: 5rem;
+    }
+    .invitacion__evento-contenido {
+        max-width: 65rem;
+    }
+    .invitacion__evento-contenido h2 {
+        font-size: 4rem;
+    }
+    .invitacion__evento-contenido h3 {
+        font-size: 2rem;
+    }
+    .invitacion__evento-contenido p {
+        font-size: 1.7rem;
+    }
+    .invitacion__evento-contenido a {
+        font-size: 1.4rem;
+    }
+    /* eventos (recepcion) */
+    .invitacion__evento + .invitacion__evento {
+        min-height: 80vh;
+        padding: 10rem 4rem;
+    }
+    .invitacion__evento + .invitacion__evento
+    .invitacion__evento-contenido {
+        max-width: 70rem;
+    }
+    /* RSVP */
+    .invitacion__rsvp {
+        padding: 10rem 4rem;
+    }
+    .invitacion__rsvp h2 {
+        max-width: 65rem;
+        font-size: 4rem;
+    }
+    .invitacion__rsvp > p {
+        max-width: 60rem;
+        font-size: 1.7rem;
+    }
+    .rsvp__campo {
+        max-width: 65rem;
+    }
+    .rsvp__campo label {
+        font-size: 1.7rem;
+    }
+    .rsvp__campo p {
+        font-size: 1.5rem;
+    }
+    .rsvp__campo select,
+    .rsvp__campo textarea {
+        font-size: 1.5rem;
+    }
+    .rsvp__boton {
+        font-size: 1,5rem;
+        padding: 1.6rem 3.5rem;
     }
 }
