@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/envelope.css">
+    <link rel="stylesheet" href="css/invitacion.css">
     <link rel="stylesheet" href="css/responsiva.css">
 
 </head>
@@ -23,13 +24,6 @@
         </div>
 
         <section class="sobre">
-            <div class="sobre__interior">
-                <div class="sobre__contenido">
-                <h1>Maison Royel</h1>
-
-                <p>Una Invitación especial</p>
-            </div>
-            </div>
 
             <div class="sobre__tapa"></div>
 
@@ -39,6 +33,12 @@
 
             <div class="sobre__abajo"></div>
 
+            <div class="sobre__etiqueta">
+                <p>Valeria</p>
+                <span>&</span>
+                <p>Sebastian</p>
+            </div>
+
             <div class="sobre__sello">
                 <img src="assets/img/Sello dorado.png" alt="Monograma Maison Royel">
             </div>
@@ -46,9 +46,216 @@
             <div class="sobre__indicacion">
                 Toca el sello para abrir
             </div>
+        </section> <!-- class="sobre" -->
 
-            
-        </section>
+
+        <!-- contenido -->
+         <div class="invitacion__contenido">
+            <!-- portada -->
+         <section class="invitacion__portada">
+
+            <div class="invitacion__portada-contenido">
+                <p class="invitacion__nombres">
+                    Valeria
+                    <span>and</span>
+                    Sebastian
+                </p>
+
+                <h1 class="invitacion__titulo">
+                    Nuestra boda
+                </h1>
+
+                <p class="invitacion__fecha">
+                    05 - 05 - 2026
+                </p>
+            </div>
+
+            <div class="invitacion__foto">
+                <img src="assets/img/boda-portada.jpg" alt="Valeria y Sebastian">
+            </div>
+         </section> <!-- portada -->
+
+         <!-- mensaje de invitacion -->
+          <section class="invitacion__mensaje">
+
+            <p class="invitacion__destinatario">
+                Apreciable
+            </p>
+
+            <h2>
+               Invitado especial 
+            </h2>
+
+            <p>
+                Tenemos el honor de invitarte a celebrar
+                con nosotros este día tan especial.
+            </p>
+
+            <div class="invitacion__fotos">
+                <img src="assets/img/boda-1.jpg" alt="">
+                <img src="assets/img/boda-2.jpg" alt="">
+            </div>
+          </section> <!-- mensaje de invitacion -->
+
+          <!-- cuenta regresiva -->
+           <section class="invitacion__cuenta">
+
+            <p>
+                Faltan tan solo
+            </p>
+
+            <div class="cuenta-regresiva">
+                <div class="cuenta-regresiva__item">
+                    <span id="dias">00</span>
+                    <small>Días</small>
+                </div>
+
+                <div class="cuenta-regresiva__item">
+                    <span id="horas">00</span>
+                    <small>Horas</small>
+                </div>
+
+                <div class="cuenta-regresiva__item">
+                    <span id="minutos">00</span>
+                    <small>Minutos</small>
+                </div>
+
+                <div class="cuenta-regresiva__item">
+                    <span id="segundos">00</span>
+                    <small>Segundos</small>
+                </div>
+
+            </div>
+
+            <button type="button">
+                Agendar en mi calendario
+            </button>
+
+           </section> <!-- cuenta regresiva -->
+
+           <!-- ceremonia -->
+            <section class="invitacion__evento">
+
+                <div class="invitacion__evento-imagen">
+                    <img src="assets/img/boda-manos.jpg" alt="">
+                </div>
+
+                <div class="invitacion__evento-contenido">
+                    <h2>
+                        La ceremonia
+                    </h2>
+
+                    <h3>
+                        Iglesia de Nuestra Señora de los Angeles
+                    </h3>
+
+                    <p>
+                        Calle Magnolia #128, Colonia Jardines del Valle,
+                        C.P. 0000, Santiago de Querétaro, Qro. 
+                    </p>
+                    <a href="#" target="_blank">
+                        Ver ubicación
+                    </a>
+                </div>
+            </section> <!-- ceremonia -->
+
+            <!-- recepcion -->
+             <section class="invitacion__evento">
+                <div class="invitacion__evento-contenido">
+                    <h2>
+                        La Recepción
+                    </h2>
+                    <h3>
+                        Jardín Quinta Las Mariposas
+                    </h3>
+                    <p>
+                        Calle Magnolia #128, Colonia Jardines del Valle,
+                        C.P. 0000, Santiago de Querétaro, Qro.
+                    </p>
+
+                    <a href="#" target="_blank">
+                        Ver ubicación
+                    </a>
+                </div>
+
+             </section> <!-- recepcion -->
+
+             <!-- RSVP -->
+              <section class="invitacion__rsvp">
+                    <h2>
+                        Nos encantaria contar contigo
+                    </h2>
+                    <p>
+                        Agradeceríamos confirmar con tu asistencia
+                        antes del 1 de mayo.
+                    </p>
+
+                    <!-- asistencia -->
+                    <div class="rsvp__campo">
+
+                        <label for="asistencia">
+                            ¿Nos acompañarás en este día tan especial?
+                        </label>
+
+                        <select name="asistencia" id="asistencia">
+                            <option value="">
+                                Selecciona una opción
+                            </option>
+
+                            <option value="si">
+                                Sí, asistiré
+                            </option>
+
+                            <option value="no">
+                                No podré asistir
+                            </option>
+                        </select>
+                    </div> <!-- asistencia -->
+
+                    <!-- numero de sistentes -->
+                    <div class="rsvp__campo">
+                        <label for="asistentes">
+                            Número de asistentes
+                        </label>
+
+                        <p>
+                            Incluyéndote, ¿cuántas personas asistirán?
+                        </p>
+
+                        <select name="asistentes" id="asistentes">
+                            <option value="">
+                                Selecciona una opción
+                            </option>
+
+                            <option value="1">1 persona</option>
+                            <option value="2">2 personas</option>
+                            <option value="3">3 personas</option>
+                            <option value="4">4 personas</option>
+                        </select>
+                    </div> <!-- numero de sistentes -->
+
+                    <!-- mensaje -->
+                     <div class="rsvp__campo">
+                        <label for="mensaje">
+                            Unas palabras para los novios
+                        </label>
+
+                        <p>
+                            Nos encantaría leer tus buenos deseos para esta nueva etapa
+                        </p>
+
+                        <textarea name="mensaje" id="mensaje" placeholder="Escribe tus buenos deseos..."></textarea>
+                     </div> <!-- mensaje -->
+
+                     <!-- boton -->
+                      <button type="submit" class="rsvp__boton">
+                        Confirmar asistencia
+                      </button>
+
+                </section> <!-- RSVP -->
+         </div>
+        
+
     </main>
     
     <script src="js/envelope.js"></script>

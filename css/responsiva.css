@@ -1,22 +1,50 @@
 @media (max-width: 480px) {
     .sobre {
-        width: 20rem;
-        height: 13rem;
+        width: 30rem;
+        height: 19rem;
     }
     
     .sobre__sello {
-        width: 4rem;
+        width: 7rem;
     }
 
     .sobre__indicacion {
         bottom: -3.5rem;
         font-size: 1.2rem;
     }
+
+    .sobre__etiqueta {
+        width: 75%;
+        padding: 4rem;
+    }
+
+    .sobre__etiqueta p {
+
+        font-size: 2.5rem;
+    }
+
+    .sobre__etiqueta span {
+        font-size: 2.4rem;
+    }
 }
 
 @media (min-width: 481px) and (max-width: 768px) {
     .sobre {
-        width: 25rem;
-        height: 17rem;
-    }    
+        width: 45rem;
+        height: 28rem;
+    }  
+
+    .sobre__etiqueta {
+        width: 75%;
+        padding: 7rem;
+    }
+
+    .sobre__etiqueta p {
+
+        font-size: 4rem;
+    }
+
+    .sobre__etiqueta span {
+        font-size: 3.4rem;
+    }
 }

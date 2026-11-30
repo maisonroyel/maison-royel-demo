@@ -1,8 +1,11 @@
 .sobre {
-    width: 40rem;
-    height: 25rem;
+    width: 70rem;
+    height: 40rem;
 
     position: relative; /* punto de referencia para elementos posicionados absolutamente */
+
+    margin-top: 50vh;
+    margin-bottom: 50vh;
 
     background-color: #d8d0c5;
 
@@ -109,7 +112,7 @@
 }
 
 .sobre__sello {
-    width: 5rem; /* tamaño del sello */
+    width: 10rem; /* tamaño del sello */
 
     position: absolute; /* fuera del flujo: el elemento ya no ocupa espacio físico en el documento. los demás eolementos ignoran su existencia y pueden llegar a superponerse con él */
     
@@ -168,6 +171,41 @@
     }
 }
 
+.sobre__etiqueta {
+    width: 80%;
+    padding: 7rem;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background-color: #f8f5f0;
+
+    text-align: center;
+
+    z-index: 2;
+
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+
+    transition: transform 1.5s ease;
+
+}
+
+.sobre__etiqueta p {
+    margin: 0.5rem 0;
+
+    font-size: 4rem;
+    letter-spacing: 0.2rem;
+}
+
+.sobre__etiqueta span {
+    font-size: 3.4rem;
+    font-style: italic;
+}
+
+
 /* ---ESTADOS AL ABRIR EL SOBRE--- */
 
 /* gira la tapa */
@@ -188,45 +226,6 @@
     pointer-events: none;
 }
 
-/* ocultarlo inicialmente. controla la tarjeta y su movimeinto*/
-.sobre__contenido {
-    width: 90%;
-
-    position: absolute;
-
-    bottom: 1rem;
-    left: 50%;
-
-    padding: 0rem;
-
-    background-color: #f5f1ea;
-
-    text-align: center;
-
-    opacity: 0;
-    transform: translateX(-50%);
-
-    transition: opacity 0.8s ease, transform 0.8s ease;
-    z-index: 6;
-}
-
-/* hacemos que aparezca al abrir */
-.sobre--abierto .sobre__contenido {
-    opacity: 1;
-    transform: translate(-50%, -90%);
-}
-
-/* controla el área de salida */
-.sobre__interior {
-    position: absolute;
-
-    inset: 0;
-
-    overflow:  hidden;
-
-    z-index: 3;
-}
-
-.sobre--abierto .sobre__interior {
-    overflow: visible;
+.sobre--abierto .sobre__etiqueta {
+    transform: translate(-50%, -100%);
 }

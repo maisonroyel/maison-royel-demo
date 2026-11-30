@@ -1,0 +1,85 @@
+.invitacion__contenido {
+    display: none !important;
+}
+
+/* .invitacion__contenido.invitacion--visible {
+    display: block !important;
+} */
+
+.invitacion__contenido.invitacion--visible {
+    display: block !important;
+    background-color: red;
+    min-height: 100vh;
+}
+
+.invitacion {
+    background-color: #f8f5f0;
+    color: #2d2a27;
+}
+
+/* portada */
+.invitacion__portada {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.invitacion__portada-contenido {
+    margin-bottom: 3rem;
+}
+
+.invitacion__nombres {
+    margin: 0;
+
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: 0.2rem;
+}
+
+.invitacion__nombres span {
+    display: block;
+
+    margin: 0.5rem 0;
+
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.1rem;
+}
+
+.invitacion__titulo {
+    margin: 1.5rem 0;
+
+    font-size: 2.4rem;
+    font-weight: 400;
+    letter-spacing: 0.3rem;
+    text-transform: uppercase;
+}
+
+.invitacion__fecha {
+    margin: 0;
+
+    font-size: 1.6rem;
+    letter-spacing: 0.3rem;
+}
+
+.invitacion__foto {
+    width: min(100%, 42rem);
+
+    overflow: hidden;
+}
+
+.invitacion__foto img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
