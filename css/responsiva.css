@@ -36,7 +36,7 @@
 
     .sobre__etiqueta {
         width: 75%;
-        padding: 7rem;
+        padding: 6rem;
     }
 
     .sobre__etiqueta p {
@@ -46,5 +46,31 @@
 
     .sobre__etiqueta span {
         font-size: 3.4rem;
+    }
+}
+
+@media (min-width: 712px) {
+      .invitacion__nombres {
+        font-size: 5rem;
+    }  
+
+    .invitacion__nombres span {
+        font-size: 2rem;
+    }
+
+    .invitacion__titulo {
+        font-size: 2.8rem;
+    }
+
+    .invitacion__fecha {
+        font-size: 1.8rem;
+    }
+
+    .invitacion__portada-contenido {
+        margin-bottom: 5rem;
+    }
+
+    .invitacion__foto {
+        width: min(80vw, 55rem);
     }
 }
