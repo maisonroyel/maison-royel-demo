@@ -14,42 +14,46 @@
 </head>
 
 <body>
-    <main class="invitacion">
-        <div class="fondo">
-            <video class="fondo__video" autoplay muted loop playsinline>
-                <source src="assets/video/301635_medium.mp4" type="video/mp4">
-            </video>
+    <main>
+        <!-- pantalla inicial -->
+         <section class="inicio">
+                <div class="fondo">
+                <video class="fondo__video" autoplay muted loop playsinline>
+                    <source src="assets/video/301635_medium.mp4" type="video/mp4">
+                </video>
 
-            <div class="fondo__capa"></div>
-        </div>
-
-        <section class="sobre">
-
-            <div class="sobre__tapa"></div>
-
-            <div class="sobre__izquierda"></div>
-
-            <div class="sobre__derecha"></div>
-
-            <div class="sobre__abajo"></div>
-
-            <div class="sobre__etiqueta">
-                <p>Valeria</p>
-                <span>&</span>
-                <p>Sebastian</p>
+                <div class="fondo__capa"></div>
             </div>
+            <!-- sobre -->
+            <section class="sobre">
 
-            <div class="sobre__sello">
-                <img src="assets/img/Sello dorado.png" alt="Monograma Maison Royel">
-            </div>
+                <div class="sobre__tapa"></div>
 
-            <div class="sobre__indicacion">
-                Toca el sello para abrir
-            </div>
-        </section> <!-- class="sobre" -->
+                <div class="sobre__izquierda"></div>
+
+                <div class="sobre__derecha"></div>
+
+                <div class="sobre__abajo"></div>
+
+                <div class="sobre__etiqueta">
+                    <p>Valeria</p>
+                    <span>&</span>
+                    <p>Sebastian</p>
+                </div>
+
+                <div class="sobre__sello">
+                    <img src="assets/img/Sello dorado.png" alt="Monograma Maison Royel">
+                </div>
+
+                <div class="sobre__indicacion">
+                    Toca el sello para abrir
+                </div>
+            </section> <!-- sobre -->
+         </section> <!-- pantalla inicial -->
+        
 
 
-        <!-- contenido -->
+        <!-- contenido de la invitacion -->
          <div class="invitacion__contenido">
             <!-- portada -->
          <section class="invitacion__portada">
@@ -66,7 +70,7 @@
                 </h1>
 
                 <p class="invitacion__fecha">
-                    05 - 05 - 2026
+                    29 - 09 - 2027
                 </p>
             </div>
 
@@ -74,6 +78,26 @@
                 <img src="assets/img/boda-portada.jpg" alt="Valeria y Sebastian">
             </div>
          </section> <!-- portada -->
+
+         <!-- musica -->
+            <section class="invitacion__musica">
+
+            <h2>Un detalle especial</h2>
+
+            <p>
+                Queremos compartir contigo la melodía
+                que acompaña nuestra historia.
+            </p>
+
+            <audio id="musica-invitacion" loop>
+                <source src="assets/audio/cancion.mp3" type="audio/mpeg">
+            </audio>
+
+            <button type="button" id="boton-musica">
+                Reproducir música
+            </button>
+
+            </section> <!-- musica -->
 
          <!-- mensaje de invitacion -->
           <section class="invitacion__mensaje">
@@ -127,7 +151,9 @@
 
             </div>
 
-            <button type="button">
+            <p class="cuenta-regresiva__mensaje"></p>
+
+            <button type="button" id="boton-calendario">
                 Agendar en mi calendario
             </button>
 
@@ -146,39 +172,106 @@
                     </h2>
 
                     <h3>
-                        Iglesia de Nuestra Señora de los Angeles
+                        Templo de Santo Domingo de Guzmán
                     </h3>
 
                     <p>
-                        Calle Magnolia #128, Colonia Jardines del Valle,
-                        C.P. 0000, Santiago de Querétaro, Qro. 
+                        C. Macedonio Alcalá s/n,
+                        RUTA INDEPENDENCIA, Centro, 68000
+                        Oaxaca de Juárez, Oax. 
                     </p>
-                    <a href="#" target="_blank">
+                    <a href="https://maps.app.goo.gl/nQr2V3LfhiqzdMyZA" target="_blank" rel="noopener noreferrer">
                         Ver ubicación
                     </a>
                 </div>
             </section> <!-- ceremonia -->
 
             <!-- recepcion -->
-             <section class="invitacion__evento">
+             <section class="invitacion__evento invitacion__evento--recepcion">
                 <div class="invitacion__evento-contenido">
                     <h2>
                         La Recepción
                     </h2>
                     <h3>
-                        Jardín Quinta Las Mariposas
+                        Cardenal Oaxaca Social Venue
                     </h3>
                     <p>
-                        Calle Magnolia #128, Colonia Jardines del Valle,
-                        C.P. 0000, Santiago de Querétaro, Qro.
+                        C. Macedonio Alcalá 704,
+                        RUTA INDEPENDENCIA, Centro, 68000
+                        Oaxaca de Juárez, Oax.
                     </p>
 
-                    <a href="#" target="_blank">
+                    <a href="https://maps.app.goo.gl/MCMd7uxAEnPzET8D8" target="_blank" rel="noopener noreferrer">
                         Ver ubicación
                     </a>
                 </div>
 
              </section> <!-- recepcion -->
+
+             <!-- itinerario -->
+              <section class="invitacion__itinerario">
+                <h2> Itinerario </h2>
+
+                <p class="itinerario__descripcion">
+                    Nos encantará compartir cada momento contigo.
+                </p>
+
+                <div class="itinerario__lista">
+
+                    <div class="itinerario__item">
+                        <span class="itinerario__hora">17:00</span>
+                        <div>
+                            <h3>Recepción de invitados</h3>
+                            <p>Te damos la bienvenida a nuestra celebración.</p>
+                         </div>
+                    </div>
+                    
+                        
+
+                    <div class="itinerario__item">
+                        <span class="itinerario__hora">18:00</span>
+                        <div>
+                            <h3>Ceremonia</h3>
+                            <p>Compartiremos uno de los momentos más especiales.</p>
+                         </div>
+                    </div>
+
+                    <div class="itinerario__item">
+                        <span class="itinerario__hora">19:30</span>
+                        <div>
+                            <h3>Cena</h3>
+                            <p>Disfrutaremos juntos de una deliciosa cena.</p>
+                         </div>
+                    </div>
+
+                    <div class="itinerario__item">
+                        <span class="itinerario__hora">21:00</span>
+                        <div>
+                            <h3>¡A celebrar!</h3>
+                            <p>Que comience la fiesta.</p>
+                         </div>
+                    </div>
+                    
+                </div>
+              </section> <!-- itinerario -->
+
+              <!-- codigo de vestimenta -->
+               <section class="invitacion__vestimenta">
+                    <h2>Código de vestimenta</h2>
+
+                    <p class="vestimenta__descripcion">
+                        Nos encantará que nos acompañes con tu mejor estilo.
+                    </p>
+
+                    <h3>Formal</h3>
+
+                    <div class="vestimenta__imagen">
+                        <img src="assets/img/vestimenta.jpg" alt="Ejemplo de vestimenta formal">
+                    </div>
+                    <p class="vestimenta__nota">
+                        Te sugerimos vestir de manera elegante y formal
+                    </p>
+               </section> <!-- codigo de vestimenta -->
 
              <!-- RSVP -->
               <section class="invitacion__rsvp">
@@ -186,7 +279,7 @@
                         Nos encantaria contar contigo
                     </h2>
                     <p>
-                        Agradeceríamos confirmar con tu asistencia
+                        Agradeceríamos que confirmaras tu asistencia
                         antes del 1 de mayo.
                     </p>
 
@@ -212,7 +305,7 @@
                         </select>
                     </div> <!-- asistencia -->
 
-                    <!-- numero de sistentes -->
+                    <!-- numero de asistentes -->
                     <div class="rsvp__campo">
                         <label for="asistentes">
                             Número de asistentes
@@ -232,7 +325,7 @@
                             <option value="3">3 personas</option>
                             <option value="4">4 personas</option>
                         </select>
-                    </div> <!-- numero de sistentes -->
+                    </div> <!-- numero de asistentes -->
 
                     <!-- mensaje -->
                      <div class="rsvp__campo">

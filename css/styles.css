@@ -1,14 +1,45 @@
 :root {
+    /* colores principales */
     --primario: #d4af37;
     --secundario: #1c1c1c;
+
+    /* fondos */
+    --color-fondo: #f8f5f0;
+    --color-fondo-secundario: #eee9e2;
+
+    /* elementos del sobre */
+    --color-sobre: #d8d0c5;
+    --color-sobre-tapa: #bfb5a9;
+    --color-sobre-izquierda: #d0c7bb;
+    --color-sobre-derecha: #c4bbb0;
+    --color-sobre-abajo: #c8bfb3;
+
+    /* colores neutros */
     --blanco: #ffffff;
     --negro: #000000;
+    --color-oscuro: #2d2a27;
+    --color-dorado: #9b8058;
 
+    /* tipografia */
     --fuente-principal: serif;
 
+    /* espaciados */
     --separacion: 5rem;
+
+    /* sombras */
+    --sombra-sobre:
+        0 2rem 4rem rgba(0, 0, 0, 0.25),
+        0 0.8rem 1.5rem rgba(0, 0, 0, 0.15);
+
+    /* colores de bordes */
+    --color-borde-suave: #d8d0c5;
+    --color-borde-campo: #c8c0b7;
+
+    /* transparencias */
+    --sombra-suave: 0 1rem 2rem rgba(0, 0, 0, 0.15);
 }
 
+/* configuracion global */
 html {
     box-sizing: border-box; /* caja */
     font-size: 62.5%; /* 1rem ≈ 10px */
@@ -19,6 +50,7 @@ html {
     box-sizing: inherit;
 }
 
+/* cuerpo de la pagina */
 body {
     margin: 0; /* eliminamos margen */
     background-color: var(--secundario);
@@ -26,11 +58,13 @@ body {
     font-family: var(--fuente-principal);
 }
 
+/* imagenes */
 img {
     max-width: 100%; /* evita que una imagen sea más grande que su contenedor */
     display: block; /* elemento ocupe toda la anchura disponible de su contenedor y oblique a que los siguientes elementos se coloquen en una nueva línea debajo se él (se apilan verticalmente) */
 }
 
+/* estructura principal de la invitacion */
 .invitacion {
     width: 100%;
     min-height: 100vh; /*  asegura que un elemento ocupe como minimo el 100% de la altura de la ventana grafica visible del navegador */
@@ -43,19 +77,19 @@ img {
     align-items: center; /* alinea verticalmente */
 
     overflow-x: hidden; /* ocultar cualquier contenido que sobresalga o se desborde de los limites del contedor que lo alberga */
+
+    background-color: var(--color-fondo);
+    color: var(--color-oscuro);
 }
 
+/* fondo con video */
 .fondo {
     position: absolute; /* fuera del flujo: el elemento ya no ocupa espacio físico en el documento. los demás elementos ignoran su existencia y pueden llegar a superponerse con él */
     inset: 0;    
 
     z-index: 1; /* prioridad de profundidad sobre otros elementos */
 
-    overflow: hidden;
-    /* top: -70%;
-    right: 0;
-    bottom: 0;
-    left: -140%; */    
+    overflow: hidden;  
 }
 
 .fondo__video {
@@ -74,4 +108,14 @@ img {
     background-color: rgba(0, 0, 0, 0.35);
 
     z-index: 2;
+}
+
+/* pantalla inicial */
+.inicio {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
 }

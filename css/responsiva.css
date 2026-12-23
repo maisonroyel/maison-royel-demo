@@ -1,3 +1,6 @@
+/* -------------------------------
+celulares
+--------------------------------*/
 @media (max-width: 480px) {
     .sobre {
         width: 30rem;
@@ -26,8 +29,21 @@
     .sobre__etiqueta span {
         font-size: 2.4rem;
     }
+
+    /* fotos 1 y 2 */
+    .invitacion__fotos {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+    .invitacion__fotos img {
+        width: 100%;
+    }
 }
 
+/* -------------------------------
+tablets
+--------------------------------*/
 @media (min-width: 481px) and (max-width: 768px) {
     .sobre {
         width: 45rem;
@@ -49,10 +65,12 @@
     }
 }
 
-
-@media (min-width: 712px) {
+/* -------------------------------
+pantallas medianas grandes
+--------------------------------*/
+@media (min-width: 769px) {
     /* portada */
-      .invitacion__nombres {
+    .invitacion__nombres {
         font-size: 5rem;
     }  
 
@@ -142,8 +160,7 @@
         min-height: 80vh;
         padding: 10rem 4rem;
     }
-    .invitacion__evento + .invitacion__evento
-    .invitacion__evento-contenido {
+    .invitacion__evento + .invitacion__evento .invitacion__evento-contenido {
         max-width: 70rem;
     }
     /* RSVP */
@@ -172,7 +189,53 @@
         font-size: 1.5rem;
     }
     .rsvp__boton {
-        font-size: 1,5rem;
+        font-size: 1.5rem;
         padding: 1.6rem 3.5rem;
     }
+
+     /* itinerario */
+    .invitacion__itinerario h2 {
+        font-size: 4rem;
+    }
+    
+    .itinerario__descripcion {
+        font-size: 1.7rem;
+    }
+
+    .itinerario__hora {
+        font-size: 2.5rem;
+    }
+
+    .itinerario__item h3 {
+        font-size: 2.2rem;
+    }
+
+    .itinerario__item p {
+        font-size: 1.6rem;
+    }
+
+    /* codigo de vestimenta */
+    .invitacion__vestimenta h2 {
+        font-size: 4rem;
+    }
+    .vestimenta__descripcion {
+        font-size: 1.7rem;
+    }
+    .invitacion__vestimenta h3 {
+        font-size: 2.5rem;
+    }
+    .vestimenta__nota {
+        font-size: 1.7rem;
+    }
+
+   /* musica */
+   .invitacion__musica h2 {
+    font-size: 4rem;
+   }
+   .invitacion__musica p {
+    font-size: 1.7rem;
+   }
+   .invitacion__musica button {
+    font-size: 1.6rem;
+   }
 }

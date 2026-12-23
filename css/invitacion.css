@@ -5,7 +5,7 @@
     width: 100%;
     min-height: 100vh;
 
-    background-color: #f8f5f0;
+    background-color: var(--color-fondo);
 
     opacity: 0;
     visibility: hidden;
@@ -28,10 +28,6 @@
     transform: scale(1);
 }
 
-.invitacion {
-    background-color: #f8f5f0;
-    color: #2d2a27;
-}
 /*-------------------------
  portada 
  --------------------------*/
@@ -145,6 +141,27 @@
 
     letter-spacing: 0.05rem;
  }
+
+/* -------------------------
+fotos
+---------------------------*/
+.invitacion__fotos {
+   display: flex;
+   gap: 2rem;
+
+   width: 100%;
+   max-width: 80rem;
+
+   margin-top: 4rem;
+}
+
+.invitacion__fotos img {
+   width: calc(50% - 1rem);
+   height: auto;
+
+   object-fit: cover;
+}
+
  /*-------------------------
  cuenta regresiva 
  --------------------------*/
@@ -159,7 +176,7 @@
     padding: 8rem 2rem;
     text-align: center;
  }
- .invitacion__cuenta > p {
+ .invitacion__cuenta > p:not(.cuenta-regresiva__mensaje) {
     margin: 0 0 3rem;
     font-size: 1.5rem;
     letter-spacing: 0.25rem;
@@ -201,12 +218,12 @@
     margin-top: 4rem;
 
     padding: 1.3rem 2.5rem;
-    border: 1px solid #2d2a27;
+    border: 1px solid var(--color-oscuro);
     border-radius: 0.3rem;
 
     background-color: transparent;
 
-    color: #2d2a27;
+    color: var(--color-oscuro);
 
     font-family: inherit;
     font-size: 1.3rem;
@@ -219,8 +236,13 @@
         color 0.3s ease;
  }
  .invitacion__cuenta button:hover {
-    background-color: #2d2a27;
-    color: #f8f5f0;
+    background-color: var(--color-oscuro);
+    color: var(--color-fondo);
+ }
+/* hoy es el gran dia - mensaje */
+ .cuenta-regresiva__mensaje {
+   margin-top: 4rem;
+   margin-bottom: 0;
  }
 /*-------------------------
  eventos
@@ -285,20 +307,20 @@
 /*-------------------------
  eventos (recepcion)
  --------------------------*/
- .invitacion__evento + .invitacion__evento {
+ .invitacion__evento--recepcion {
     min-height: 70vh;
-    background-color: #eee9e2;
+    background-color: var(--color-fondo-secundario);
     align-items: center;
  }
- .invitacion__evento + .invitacion__evento
- .invitacion__evento-contenido {
+ .invitacion__evento--recepcion + .invitacion__evento-contenido {
     max-width: 55rem;
  }
- .invitacion__evento + .invitacion__evento
- .invitacion__evento-contenido h2 {
+ .invitacion__evento--recepcion .invitacion__evento-contenido h2 {
     margin-bottom: 2rem;
  }
- .invitacion__evento + .invitacion__evento
+ .invitacion__evento--recepcion+
+ 
+ 
  .invitacion__evento-contenido h3 {
     margin-bottom: 2.5rem;
  }
@@ -313,7 +335,7 @@
     align-items: center;
     padding: 8rem 2rem;
     text-align: center;
-    background-color: #f8f5f0;
+    background-color: var(--color-fondo);
  }
  .invitacion__rsvp h2 {
     max-width: 45rem;
@@ -329,7 +351,8 @@
     line-height: 1.8;
  }
  .rsvp__campo {
-    width: 100%;max-width: 50rem;
+    width: 100%;
+    max-width: 50rem;
     margin-bottom: 3rem;
     text-align: left;
  }
@@ -350,17 +373,17 @@
  .rsvp__campo textarea {
     width: 100%;
     padding: 1.4rem;
-    border: 1px solid #c8c0b7;
+    border: 1px solid var(--color-borde-campo);
     border-radius: 0.3rem;
-    background-color: #fff;
-    color: #2d2a27;
+    background-color: var(--blanco);
+    color: var(--color-oscuro);
     font-family: inherit;
     font-size: 1.4rem;
     outline: none;
  }
  .rsvp__campo select:focus,
  .rsvp__campo textarea:focus {
-    border-color: #2d2a27;
+    border-color: var(--color-oscuro);
  }
  .rsvp__campo textarea {
     min-height: 12rem;
@@ -369,10 +392,10 @@
  .rsvp__boton {
     margin-top: 1rem;
     padding: 1.5rem 3rem;
-    border: 1px solid #2d2a27;
+    border: 1px solid var(--color-oscuro);
     border-radius: 0.3rem;
-    background-color: #2d2a27;
-    color: #fff;
+    background-color: var(--color-oscuro);
+    color: var(--blanco);
     font-family: inherit;
     font-size: 1.4rem;
     letter-spacing: 0.1rem;
@@ -383,5 +406,141 @@
  }
  .rsvp__boton:hover {
     background-color: transparent;
-    color: #2d2a27;
+    color: var(--color-oscuro);
  }
+
+ /*----------------------
+  itinerario 
+  -----------------------*/
+ .invitacion__itinerario {
+   padding: 8rem 2rem;
+   background-color: var(--color-fondo);
+   text-align: center;
+ }
+.invitacion__itinerario h2 {
+   font-size: 3rem;
+   font-weight: 400;
+   letter-spacing: 0.2rem;
+}
+.itinerario__descripcion {
+   margin: 2rem 0 5rem;
+   font-size: 1.4rem;
+   opacity: 0.7;
+}
+.itinerario__lista {
+   width: 100%;
+   max-width: 55rem;
+   margin: 0 auto;
+}
+.itinerario__item {
+   display: flex;
+   align-items: center;
+   gap: 3rem;
+
+   padding: 2.5rem 0;
+   border-bottom: 1px solid var(--color-borde-suave);
+
+   text-align: left;
+}
+.itinerario__hora {
+   min-width: 8rem;
+   font-size: 2rem;
+   letter-spacing: 0.1rem;
+   color: var(--color-dorado);
+}
+.itinerario__item h3 {
+   margin: 0 0 1rem;
+   font-size: 1.7rem;
+   font-weight: 500;
+}
+.itinerario__item p {
+   margin: 0;
+   font-size: 1.3rem;
+   line-height: 1.6;
+   opacity: 0.7;
+}
+
+
+/*--------------------------------
+ codigo de vestimenta 
+ -------------------------------*/
+.invitacion__vestimenta {
+   padding: 8rem 2rem;
+   text-align: center;
+   background-color: var(--color-fondo-secundario);
+}
+.invitacion__vestimenta h2 {
+   margin: 0 0 2rem;
+   font-size: 3rem;
+   font-weight: 400;
+   letter-spacing: 0.2rem;
+}
+.vestimenta__descripcion {
+   margin-bottom: 4rem;
+   font-size: 1.4rem;
+   opacity: 0.7;
+}
+.invitacion__vestimenta h3 {
+   margin-bottom: 3rem;
+   font-size: 2rem;
+   font-weight: 400;
+   letter-spacing: 0.2rem;
+}
+.vestimenta__imagen {
+   width: 100%;
+   max-width: 65rem;
+   margin: 0 auto;
+}
+.vestimenta__imagen img {
+   display: block;
+   width: 100%;
+   height: auto;
+   object-fit: cover;
+}
+.vestimenta__nota {
+   margin-top: 3rem;
+   font-size: 1.4rem;
+   line-height: 1.7;
+   opacity: 0.75;
+}
+
+ /*--------------------------------
+ musica
+ -------------------------------*/
+ .invitacion__musica {
+   padding: 8rem 2rem;
+   text-align: center;
+   background-color: var(--color-fondo-secundario);
+ }
+.invitacion__musica h2 {
+   margin: 0 0 2rem;
+   font-size: 3rem;
+   font-weight: 400;
+   letter-spacing: 0.2rem;
+}
+.invitacion__musica p {
+   max-width: 50rem;
+   margin: 0 auto 3rem;
+   font-size: 1.4rem;
+   line-height: 1.7;
+   opacity: 0.75;
+}
+.invitacion__musica button {
+   padding: 1.3rem 3rem;
+   border: 1px solid var(--color-dorado);
+   border-radius: 0.3rem;
+
+   background-color: transparent;
+   color: var(--color-dorado);
+
+   font-family: inherit;
+   font-size: 1.4rem;
+   letter-spacing: 0.1rem;
+
+   cursor: pointer;
+   transition: 0.3s ease;
+}
+.invitacion__musica button:hover {
+   background-color: var(--color-dorado);
+   color: var(--blanco);
+}
