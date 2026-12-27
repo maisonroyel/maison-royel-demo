@@ -283,67 +283,93 @@
                         antes del 1 de mayo.
                     </p>
 
-                    <!-- asistencia -->
-                    <div class="rsvp__campo">
+                    <!-- formulario -->
+                    <form id="formulario-rsvp">
 
-                        <label for="asistencia">
-                            ¿Nos acompañarás en este día tan especial?
-                        </label>
+                        <!-- nombre del invitado -->
+                         <div class="rsvp__campo">
+                            <label for="nombre">
+                                Nombre completo                                
+                            </label>
 
-                        <select name="asistencia" id="asistencia">
-                            <option value="">
-                                Selecciona una opción
-                            </option>
+                            <input 
+                                type="text"
+                                name="nombre"
+                                id="nombre"
+                                placeholder="Escribe tu nombre completo"
+                                required
+                            >
 
-                            <option value="si">
-                                Sí, asistiré
-                            </option>
+                         </div>
 
-                            <option value="no">
-                                No podré asistir
-                            </option>
-                        </select>
-                    </div> <!-- asistencia -->
+                         <!-- asistencia -->
+                          <div class="rsvp__campo">
+                            <label for="asistencia">
+                                ¿Nos acompañarias en este dia tan especial?
+                            </label>
+                            
+                            <select name="asistencia" id="asistencia" required>
+                                <option value="">
+                                    Seleccona una opción
+                                </option>
 
-                    <!-- numero de asistentes -->
-                    <div class="rsvp__campo">
-                        <label for="asistentes">
-                            Número de asistentes
-                        </label>
+                                <option value="si">
+                                    Si, asistiré
+                                </option>
 
-                        <p>
-                            Incluyéndote, ¿cuántas personas asistirán?
-                        </p>
+                                <option value="no">
+                                    No podre asistir
+                                </option>
+                            </select>
 
-                        <select name="asistentes" id="asistentes">
-                            <option value="">
-                                Selecciona una opción
-                            </option>
+                          </div> <!--asistencia-->
 
-                            <option value="1">1 persona</option>
-                            <option value="2">2 personas</option>
-                            <option value="3">3 personas</option>
-                            <option value="4">4 personas</option>
-                        </select>
-                    </div> <!-- numero de asistentes -->
+                        <!--numero de asistentes-->
+                          <div class="rsvp__campo" id="campo-asistentes" hidden>
 
-                    <!-- mensaje -->
-                     <div class="rsvp__campo">
-                        <label for="mensaje">
-                            Unas palabras para los novios
-                        </label>
+                            <label for="asistentes">
+                                Número de asistentes
+                            </label>
 
-                        <p>
-                            Nos encantaría leer tus buenos deseos para esta nueva etapa
-                        </p>
+                            <p>
+                                Incluyéndote, ¿cuántas personas asistirán?
+                            </p>
 
-                        <textarea name="mensaje" id="mensaje" placeholder="Escribe tus buenos deseos..."></textarea>
-                     </div> <!-- mensaje -->
+                            <select name="asistentes" id="asistentes">
+                                <option value="">
+                                    Selecciona una opción
+                                </option>
 
-                     <!-- boton -->
-                      <button type="submit" class="rsvp__boton">
-                        Confirmar asistencia
-                      </button>
+                                <option value="1">1 persona</option>
+                                <option value="2">2 persona</option>
+                                <option value="3">3 persona</option>
+                                <option value="4">4 persona</option>
+                            </select>
+
+                          </div> <!--numero de asistentes-->
+
+                        <!-- mensaje -->
+                        <div class="rsvp__campo">
+                            <label for="mensaje">
+                                Unas palabras para los novios
+                            </label>
+
+                            <p>
+                                Nos encantaría leer tus buenos deseos para esta nueva etapa.
+                            </p>
+
+                            <textarea
+                                name="mensaje" 
+                                id="mensaje" 
+                                placeholder="Escribe tus buenos deseos..."
+                                ></textarea>
+                        </div> <!-- mensaje -->
+
+                        <!-- boton -->
+                        <button type="submit" class="rsvp__boton">
+                            Confirmar asistencia
+                        </button>
+                    </form> <!-- formulario -->
 
                 </section> <!-- RSVP -->
          </div>

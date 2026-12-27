@@ -74,7 +74,9 @@ botonMusica.addEventListener('click', async () => {
         } 
     });
 
-    /* agendar evento a google calendar */
+    /*---------------------------------------
+     agendar evento a google calendar 
+     ---------------------------------------*/
     const botonCalendario = document.querySelector('#boton-calendario');
 
     botonCalendario.addEventListener('click', () => {
@@ -94,4 +96,84 @@ botonMusica.addEventListener('click', async () => {
         });
 
         window.open(url.toString(), '_blank');
+    });
+
+    /*-----------------------------------
+     configuracion RSVP 
+     ------------------------------------*/
+
+    const configuracionRSVP = {
+        modalidad: 'whatsapp',
+        telefono: '524794551321'
+    };
+
+    /* formulario RSVP */
+    const asistencia = document.querySelector('#asistencia');
+    const campoAsistentes = document.querySelector('#campo-asistentes');
+    const asistentes = document.querySelector('#asistentes');
+
+    asistencia.addEventListener('change', () => {
+        
+        if (asistencia.value === 'si') {
+
+            campoAsistentes.hidden = false;
+            asistentes.required = true;
+
+        } else {
+            campoAsistentes.hidden = true;
+            asistentes.required = false;
+            asistentes.value = '';
+        }
+    });
+
+    /* validacion del formulario RSVP */
+    const formularioRSVP = document.querySelector('#formulario-rsvp');
+    const nombreInvitado = document.querySelector('#nombre');
+    const mensajeInvitado = document.querySelector('#mensaje');
+
+    formularioRSVP.addEventListener('submit', (evento) => {
+
+        evento.preventDefault();
+
+        const nombre = nombreInvitado.value.trim();
+        const respuesta = asistencia.value;
+        const cantidad = asistentes.value;
+        const mensaje = mensajeInvitado.value.trim();
+
+        if (!nombre || !respuesta){
+            alert('Por favor, completa los campos obligatorios.');
+            return;
+        }
+        
+        if (respuesta === 'si' && !cantidad) {
+            alert('Por favor, selecciona el número de asistentes.');
+            return;
+        }
+
+       const datosRSVP = {
+        nombre: nombre,
+        asistencia: respuesta,
+        asistentes: respuesta === 'si' ? cantidad : '0',
+        mensaje: mensaje
+       };
+
+       /* modalidad whatsapp */
+       if (configuracionRSVP.modalidad === 'whatsapp') {
+            
+            const textoMensaje =`
+        Confirmación de asistencia - Maison Royel
+
+        Nombre: ${datosRSVP.nombre}
+        
+        Asistencia: ${datosRSVP.asistencia === 'si' ? 'Sí asistiré' : 'No podré asistir'}
+        
+        Número de asistentes: ${datosRSVP.asistentes}
+        
+        Mensaje: ${datosRSVP.mensaje || 'Sin mensaje'}
+        `.trim();
+
+        const enlaceWhatsApp = `https://wa.me/${configuracionRSVP.telefono}?text=${encodeURIComponent(textoMensaje)}`;
+
+        window.open(enlaceWhatsApp, '_blank');
+       }
     });

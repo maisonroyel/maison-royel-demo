@@ -369,6 +369,7 @@ fotos
     line-height: 1.6;
     opacity: 0.7;
  }
+ .rsvp__campo input,
  .rsvp__campo select,
  .rsvp__campo textarea {
     width: 100%;
@@ -381,6 +382,7 @@ fotos
     font-size: 1.4rem;
     outline: none;
  }
+ .rsvp__campo input:focus,
  .rsvp__campo select:focus,
  .rsvp__campo textarea:focus {
     border-color: var(--color-oscuro);
