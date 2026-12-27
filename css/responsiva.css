@@ -39,6 +39,12 @@ celulares
     .invitacion__fotos img {
         width: 100%;
     }
+
+    /* footer espacio inferior */
+    .footer {
+        padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+    }
+
 }
 
 /* -------------------------------
@@ -62,6 +68,11 @@ tablets
 
     .sobre__etiqueta span {
         font-size: 3.4rem;
+    }
+    
+    /* footer espacio inferior */
+    .footer {
+        padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
     }
 }
 
@@ -238,4 +249,34 @@ pantallas medianas grandes
    .invitacion__musica button {
     font-size: 1.6rem;
    }
+
+    /* footer */
+    .footer {
+        padding: 7rem 3rem 3rem;
+    }
+    .footer__monograma {
+        width: 8rem;
+        margin-bottom: 2rem;
+    }
+    .footer__marca {
+        font-size: 3.2rem;
+        letter-spacing: 0.3rem;
+    }
+    .footer__descripcion {
+        font-size: 1.6rem;
+        margin-bottom: 2.5rem;
+    }
+    .footer__redes {
+        gap: 2rem;
+        margin-bottom: 5rem;
+    }
+    .footer__redes a {
+        font-size: 1.5rem;
+    }
+    .footer__inferior {
+        padding-top: 2.5rem;
+    }
+    .footer__inferior p {
+        font-size: 1.3rem;
+    }
 }
