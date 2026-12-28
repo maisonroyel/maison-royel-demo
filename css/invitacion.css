@@ -551,7 +551,7 @@ fotos
 footer
 -------------------------------- */
 .footer {
-   padding: 5rem 2rem 10rem;
+   padding: 5rem 2rem 15rem;
    background-color: var(--color-oscuro);
    color: var(--blanco);
 
