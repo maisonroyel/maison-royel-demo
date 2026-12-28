@@ -551,66 +551,68 @@ fotos
 footer
 -------------------------------- */
 .footer {
-   padding: 5rem 2rem 15rem;
+   padding: 2.5rem 2rem calc(2rem + env(safe-area-inset-bottom, 0px));
    background-color: var(--color-oscuro);
    color: var(--blanco);
-
    text-align: center;
 }
-/* contenido */
-.footer__contenido {
+
+/* parte superior */
+.footer__superior {
    display: flex;
-   flex-direction: column;
+   justify-content: space-around;
    align-items: center;
+   max-width: 90rem;
+   margin: 0 auto 2rem;
+   padding: 0 2rem;
 }
-/* monograma */
-.footer__monograma {
-   width: 6rem;
-   height: auto;
-   margin-bottom: 1.5rem;
-}
+
 /* marca */
 .footer__marca {
-   margin: 0 0 1rem;
-   font-size: 2.5rem;
-   font-weight: 400;
-   letter-spacing: 0.2rem;
+   display: flex;
+   align-items: center;
+   gap: 1.2rem;
+   color: var(--blanco);
+   text-decoration: none;
 }
-/* descripcion */
-.footer__descripcion {
-   margin: 0 0 2rem;
-   font-size: 1.3rem;
-   line-height: 1.7;
-   opacity: 0.7;
+.footer__marca img {
+   width: 4.5rem;
+   height: 4.5rem;
+   object-fit: contain;
 }
+.footer__marca span {
+   font-family: var(--fuente-principal);
+   font-size: 2.2rem;
+}
+
 /* redes sociales */
 .footer__redes {
    display: flex;
    align-items: center;
-   gap: 1.5rem;
-   margin-bottom: 4rem;
+   gap: 2rem;
 }
 .footer__redes a {
    color: var(--blanco);
-   font-size: 1.3rem;
+   font-size: 2.5rem;
    text-decoration: none;
    transition: color 0.3s ease;
 }
 .footer__redes a:hover {
    color: var(--color-dorado);
 }
-.footer__separador {
-   color: var(--color-dorado);
-}
 /* parte inferior */
 .footer__inferior {
-   padding-top: 2rem;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 0.5rem;
    border-top: 1px solid var(--color-borde-suave);
+   padding-top: 1.5rem;
 }
 .footer__inferior p {
-   margin: 0 0 0.8rem;
-   font-size: 1.1rem;
-   line-height: 1.6;
-   opacity: 0.6;
+   display: block;
+   width: 100%;
+   margin: 0;
+   font-size: 1.3rem;
    text-align: center;
 }
