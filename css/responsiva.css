@@ -40,11 +40,6 @@ celulares
         width: 100%;
     }
 
-    /* footer espacio inferior */
-    .footer {
-        padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
-    }
-
 }
 
 /* -------------------------------
@@ -70,10 +65,6 @@ tablets
         font-size: 3.4rem;
     }
     
-    /* footer espacio inferior */
-    .footer {
-        padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
-    }
 }
 
 /* -------------------------------
@@ -251,9 +242,6 @@ pantallas medianas grandes
    }
 
     /* footer */
-    .footer {
-        padding: 7rem 3rem 3rem;
-    }
     .footer__monograma {
         width: 8rem;
         margin-bottom: 2rem;
