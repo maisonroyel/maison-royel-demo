@@ -119,3 +119,30 @@ img {
     align-items: center;
     overflow: hidden;
 }
+
+/*-----------------------------------
+     animaciones al desplazarse
+------------------------------------*/
+/* estado inicial */
+.js .revelar {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+/* elemento visible */
+.js .revelar.revelar--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* accesibilidad: reducir movimeinto */
+@media (prefers-reduced-motion: reduce) {
+    .js .revelar {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

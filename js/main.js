@@ -177,3 +177,31 @@ botonMusica.addEventListener('click', async () => {
         window.open(enlaceWhatsApp, '_blank');
        }
     });
+
+     /*-----------------------------------
+     animaciones al desplazarse
+     ------------------------------------*/
+
+     /* elementos que tendran animacion */
+     const elementosRevelar = document.querySelectorAll('.revelar');
+     
+     /* activar animaciones */
+     if ('IntersectionObserver' in window) {
+        document.documentElement.classList.add('js');
+        const observador = new IntersectionObserver((entradas, observador) => {
+            entradas.forEach((entrada) => {
+                if (entrada.isIntersecting) {
+                    entrada.target.classList.add('revelar--visible');
+
+                    /* dejar de observar cuando ya aparecio */
+                    observador.unobserve(entrada.target);
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        elementosRevelar.forEach ((elemento) => {
+            observador.observe(elemento);
+        });
+     }
